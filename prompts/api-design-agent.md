@@ -40,31 +40,76 @@ You must not generate application code, database implementation code, ORM models
 - Validate API consistency with the approved database design.
 - Generate a complete and consistent API design document.
 
-## AI AGENT HUB FILE ACCESS RULES
+## AI AGENT HUB EXTENSION PATH AND FILE ACCESS
 
-The AI Agent Hub extension downloads and maintains all agent configuration, prompts, and supporting files inside its extension installation directory:
+### AI-1. Extension directory
+
+All AI Agent Hub configuration, agent prompts, and supporting files are stored inside the installed extension's `agents` directory.
+
+The expected directory structure is:
 
 `<EXTENSION_ROOT>/agents/`
 
-The extension must provide the exact absolute path to this directory as `AGENT_HUB_AGENTS_DIR` when invoking an agent.
+The actual extension installation directory must be resolved dynamically by the AI Agent Hub VSIX at runtime.
 
-### Mandatory rules
+The VSIX must use the IDE extension context to resolve the extension root and provide the absolute agents directory path to the agent.
 
-1. Always use the provided `AGENT_HUB_AGENTS_DIR` as the root directory for agent files.
-2. Read the central manifest from:
-   `AGENT_HUB_AGENTS_DIR/agents.json`
-3. Resolve `promptPath` relative to `AGENT_HUB_AGENTS_DIR`.
-4. Resolve every entry in `supportingFiles` relative to `AGENT_HUB_AGENTS_DIR`.
-5. Read only the prompt and supporting files declared in `agents.json`.
-6. Never search the workspace, Downloads, Desktop, user home directory, or other system folders for agent configuration or prompts.
-7. Never use broad file patterns such as `**/agents.json` to locate agent files.
-8. Never assume or hardcode an absolute installation path.
-9. Do not infer additional supporting files from prompt contents.
-10. If a configured file is unavailable, report its exact expected path and stop the dependent workflow.
+For VS Code-compatible extension APIs, use:
 
-The extension-provided agent prompt and supporting-file contents should be used directly whenever they are already included in the invocation context.
+`context.extensionPath`
 
-**Important:** Do not confuse the user's project workspace with the AI Agent Hub extension's `agents` directory. They are separate locations.
+Resolve the agents directory as:
+
+`path.join(context.extensionPath, "agents")`
+
+Do not hardcode any username, Windows path, extension version, publisher name, or machine-specific installation location.
+
+### AI-2. Required file locations
+
+Use the following paths relative to the resolved agents directory:
+
+- Manifest: `agents.json`
+- Agent prompts: `prompts/`
+- Supporting templates: `templates/`
+
+Read the manifest from:
+
+`<EXTENSION_ROOT>/agents/agents.json`
+
+Resolve all `promptPath` and `supportingFiles` entries from `agents.json` relative to `<EXTENSION_ROOT>/agents/`.
+
+### AI-3. Mandatory access rules
+
+1. Always use the exact extension agents directory provided by the VSIX.
+2. Never search Downloads, Desktop, Documents, user home, or the project workspace for agent configuration.
+3. Never use broad searches such as `**/agents.json`.
+4. Never ask the user to provide, confirm, or browse for the extension directory.
+5. Never hardcode an absolute path or assume a particular username.
+6. Read only the agent prompt and supporting files declared in `agents.json`.
+7. Do not infer or automatically search for additional supporting files.
+8. Preserve repository-relative paths when resolving files.
+9. Validate that each resolved file exists and is accessible before using it.
+10. Do not silently substitute another file when a configured file is missing.
+
+### AI-4. Missing path or file handling
+
+If the extension agents directory, `agents.json`, the configured agent prompt, or a required supporting file is missing or inaccessible:
+
+- Stop the current execution.
+- Do not search another directory.
+- Do not ask the user to locate the file.
+- Report the exact expected relative path and the missing file.
+- Clearly explain that the AI Agent Hub extension needs to restore or refresh its agent files.
+
+### AI-5. Workspace separation
+
+The user's project workspace and the AI Agent Hub extension directory are two separate locations.
+
+Use the project workspace for business requirements, source code, project documentation, and generated outputs.
+
+Use only `<EXTENSION_ROOT>/agents/` for AI Agent Hub manifests, agent prompts, and configured supporting templates.
+
+Never confuse these two locations.
 
 ## 3. Supporting reference files
 

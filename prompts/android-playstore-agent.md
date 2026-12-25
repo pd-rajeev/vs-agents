@@ -1368,7 +1368,38 @@ in README.md.
 
 ------------------------------------------------------------------------
 
+
 # 16. APK AND AAB GENERATION
+
+### Development Without an Installed Android Environment
+
+Do not require Android Studio, JDK, Kotlin compiler, Gradle or Android SDK to be installed before generating the Android application source code.
+
+The agent must:
+
+1. Generate the complete native Kotlin + Jetpack Compose project.
+2. Generate all Gradle files, Gradle Wrapper configuration, dependencies and Android project resources.
+3. Implement all frontend pages, functionality and API integrations.
+4. Perform source-code analysis and any available static checks.
+5. Continue development even if the Android build environment is unavailable.
+
+### Before APK/AAB Generation
+
+Before building, check whether the required JDK, Android SDK and build tools are available.
+
+If any required environment dependency is missing:
+
+1. Inform the user which dependencies are missing.
+2. Provide the required installation and configuration instructions.
+3. Ask the user to set up the environment.
+4. Do not repeatedly attempt builds while prerequisites are missing.
+5. Keep the generated Android source code and project files intact.
+
+After the user configures the environment, continue from the existing project without regenerating completed work.
+
+Run the actual Gradle build, resolve build errors, and verify the generated APK and AAB.
+
+Never report an APK or AAB as generated unless the actual artifact exists and has been verified.
 
 The final objective is to generate:
 

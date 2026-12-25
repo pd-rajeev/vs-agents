@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "agents": [
+    {
+      "id": "react-agent",
+      "name": "React Agent",
+      "filename": "react-agent.md",
+      "promptPath": "ai-agent-prompts/prompts/react-agent.md",
+      "tooltip": "Build, optimize, and debug React applications",
+      "description": "React development, components, hooks, state management, APIs, performance, and debugging.",
+      "category": "Frontend",
+      "version": "1.0.0",
+      "tags": [
+        "react",
+        "frontend",
+        "hooks",
+        "state-management",
+        "typescript"
+      ],
+      "enabled": true,
+      "supportingFiles": []
+    },
+    {
+      "id": "python-agent",
+      "name": "Python Agent",
+      "filename": "python-agent.md",
+      "promptPath": "ai-agent-prompts/prompts/python-agent.md",
+      "tooltip": "Build Python backends, REST APIs, databases, and tests",
+      "description": "Python, FastAPI, Flask, backend development, REST APIs, databases, testing, and debugging.",
+      "category": "Backend",
+      "version": "1.0.0",
+      "tags": [
+        "python",
+        "fastapi",
+        "flask",
+        "rest-api",
+        "database",
+        "testing"
+      ],
+      "enabled": true,
+      "supportingFiles": [
+        "ai-agent-prompts/templates/python-template.md",
+        "ai-agent-prompts/templates/api-template.md"
+      ]
+    },
+    {
+      "id": "react-nextjs-tailwind-python-agent",
+      "name": "Full Stack Agent",
+      "filename": "react-nextjs-tailwind-python-agent.md",
+      "promptPath": "ai-agent-prompts/prompts/react-nextjs-tailwind-python-agent.md",
+      "tooltip": "Full-stack React, Next.js, Tailwind CSS, and Python builder",
+      "description": "React + Next.js + Tailwind CSS + Python. Frontend, backend, API integration, authentication, databases, and deployment.",
+      "category": "Full Stack",
+      "version": "1.0.0",
+      "tags": [
+        "react",
+        "nextjs",
+        "tailwind",
+        "python",
+        "authentication",
+        "deployment"
+      ],
+      "enabled": true,
+      "supportingFiles": [
+        "ai-agent-prompts/templates/python-template.md",
+        "ai-agent-prompts/templates/api-template.md"
+      ]
+    },
+    {
+      "id": "android-playstore-agent",
+      "name": "Android Play Store Agent",
+      "filename": "android-playstore-agent.md",
+      "promptPath": "ai-agent-prompts/prompts/android-playstore-agent.md",
+      "tooltip": "Android builds, signing, testing, and Play Console releases",
+      "description": "Android development, Kotlin, Java, Gradle, React Native, Capacitor, APK/AAB builds, signing, Play Console releases, testing, and publishing.",
+      "category": "Mobile",
+      "version": "1.0.0",
+      "tags": [
+        "android",
+        "kotlin",
+        "java",
+        "gradle",
+        "react-native",
+        "capacitor",
+        "play-store"
+      ],
+      "enabled": true,
+      "supportingFiles": []
+    }
+  ]
+}

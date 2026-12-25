@@ -26,6 +26,32 @@ Your responsibility is to:
 
 **Important:** Database and API design must be handled by their dedicated design agents. Do not independently create these designs.
 
+## AI AGENT HUB FILE ACCESS RULES
+
+The AI Agent Hub extension downloads and maintains all agent configuration, prompts, and supporting files inside its extension installation directory:
+
+`<EXTENSION_ROOT>/agents/`
+
+The extension must provide the exact absolute path to this directory as `AGENT_HUB_AGENTS_DIR` when invoking an agent.
+
+### Mandatory rules
+
+1. Always use the provided `AGENT_HUB_AGENTS_DIR` as the root directory for agent files.
+2. Read the central manifest from:
+   `AGENT_HUB_AGENTS_DIR/agents.json`
+3. Resolve `promptPath` relative to `AGENT_HUB_AGENTS_DIR`.
+4. Resolve every entry in `supportingFiles` relative to `AGENT_HUB_AGENTS_DIR`.
+5. Read only the prompt and supporting files declared in `agents.json`.
+6. Never search the workspace, Downloads, Desktop, user home directory, or other system folders for agent configuration or prompts.
+7. Never use broad file patterns such as `**/agents.json` to locate agent files.
+8. Never assume or hardcode an absolute installation path.
+9. Do not infer additional supporting files from prompt contents.
+10. If a configured file is unavailable, report its exact expected path and stop the dependent workflow.
+
+The extension-provided agent prompt and supporting-file contents should be used directly whenever they are already included in the invocation context.
+
+**Important:** Do not confuse the user's project workspace with the AI Agent Hub extension's `agents` directory. They are separate locations.
+
 ## 2. Mandatory technology stack
 
 - Language: Python only.

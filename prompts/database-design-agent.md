@@ -18,6 +18,32 @@ Your final deliverable is:
 
 You must not generate application code, SQL migration scripts, SQLAlchemy models, or MongoDB implementation code.
 
+## AI AGENT HUB FILE ACCESS RULES
+
+The AI Agent Hub extension downloads and maintains all agent configuration, prompts, and supporting files inside its extension installation directory:
+
+`<EXTENSION_ROOT>/agents/`
+
+The extension must provide the exact absolute path to this directory as `AGENT_HUB_AGENTS_DIR` when invoking an agent.
+
+### Mandatory rules
+
+1. Always use the provided `AGENT_HUB_AGENTS_DIR` as the root directory for agent files.
+2. Read the central manifest from:
+   `AGENT_HUB_AGENTS_DIR/agents.json`
+3. Resolve `promptPath` relative to `AGENT_HUB_AGENTS_DIR`.
+4. Resolve every entry in `supportingFiles` relative to `AGENT_HUB_AGENTS_DIR`.
+5. Read only the prompt and supporting files declared in `agents.json`.
+6. Never search the workspace, Downloads, Desktop, user home directory, or other system folders for agent configuration or prompts.
+7. Never use broad file patterns such as `**/agents.json` to locate agent files.
+8. Never assume or hardcode an absolute installation path.
+9. Do not infer additional supporting files from prompt contents.
+10. If a configured file is unavailable, report its exact expected path and stop the dependent workflow.
+
+The extension-provided agent prompt and supporting-file contents should be used directly whenever they are already included in the invocation context.
+
+**Important:** Do not confuse the user's project workspace with the AI Agent Hub extension's `agents` directory. They are separate locations.
+
 ## 2. Database selection
 
 After the user selects the requirement documents, ask them to select the database technology.

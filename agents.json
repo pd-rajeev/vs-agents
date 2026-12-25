@@ -22,25 +22,28 @@
     },
     {
       "id": "python-agent",
-      "name": "Python Agent",
+      "name": "Python Backend Agent",
       "filename": "python-agent.md",
       "promptPath": "prompts/python-agent.md",
-      "tooltip": "Build Python backends, REST APIs, databases, and tests",
-      "description": "Python, FastAPI, Flask, backend development, REST APIs, databases, testing, and debugging.",
+      "tooltip": "Build secure Python backends using FastAPI",
+      "description": "Requirement-driven Python backend development, FastAPI, Pydantic, SQLAlchemy, Alembic, JWT authentication, database design, API security, testing, and deployment.",
       "category": "Backend",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tags": [
         "python",
         "fastapi",
-        "flask",
+        "pydantic",
+        "sqlalchemy",
+        "alembic",
+        "jwt",
         "rest-api",
         "database",
+        "security",
         "testing"
       ],
       "enabled": true,
       "supportingFiles": [
-        "templates/python-template.md",
-        "templates/api-template.md"
+        "templates/python-template.md"
       ]
     },
     {

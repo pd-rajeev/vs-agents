@@ -7,15 +7,18 @@
       "filename": "react-agent.md",
       "promptPath": "prompts/react-agent.md",
       "tooltip": "Build, optimize, and debug React applications",
-      "description": "React development, components, hooks, state management, APIs, performance, and debugging.",
+      "description": "React development, components, hooks, state management, API integration, performance, and debugging.",
       "category": "Frontend",
-      "version": "1.0.0",
+      "version": "3.0.0",
       "tags": [
         "react",
         "frontend",
         "hooks",
         "state-management",
-        "typescript"
+        "typescript",
+        "nextjs",
+        "vite",
+        "tailwind"
       ],
       "enabled": true,
       "supportingFiles": []
@@ -26,9 +29,9 @@
       "filename": "python-agent.md",
       "promptPath": "prompts/python-agent.md",
       "tooltip": "Build secure Python backends using FastAPI",
-      "description": "Requirement-driven Python backend development, FastAPI, Pydantic, SQLAlchemy, Alembic, JWT authentication, database design, API security, testing, and deployment.",
+      "description": "Requirement-driven Python backend development, database design orchestration, API design orchestration, FastAPI, Pydantic, SQLAlchemy, Alembic, JWT authentication, testing, and deployment.",
       "category": "Backend",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "tags": [
         "python",
         "fastapi",
@@ -51,23 +54,72 @@
       "name": "Full Stack Agent",
       "filename": "react-nextjs-tailwind-python-agent.md",
       "promptPath": "prompts/react-nextjs-tailwind-python-agent.md",
-      "tooltip": "Full-stack React, Next.js, Tailwind CSS, and Python builder",
-      "description": "React + Next.js + Tailwind CSS + Python. Frontend, backend, API integration, authentication, databases, and deployment.",
+      "tooltip": "Build complete full-stack applications using React and Python",
+      "description": "Coordinates business requirement analysis, Python backend development, React frontend development, API integration, testing, application builds, and runtime verification.",
       "category": "Full Stack",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tags": [
+        "full-stack",
         "react",
         "nextjs",
         "tailwind",
         "python",
+        "fastapi",
+        "backend",
+        "frontend",
         "authentication",
+        "api-integration",
+        "testing",
         "deployment"
       ],
       "enabled": true,
+      "supportingFiles": []
+    },
+    {
+      "id": "database-design-agent",
+      "name": "Database Design Agent",
+      "filename": "database-design-agent.md",
+      "promptPath": "prompts/database-design-agent.md",
+      "tooltip": "Design database schemas from business requirements",
+      "description": "Database architecture and schema design for MySQL, PostgreSQL, and MongoDB, including entities, relationships, constraints, indexes, and data modelling.",
+      "category": "Database",
+      "version": "1.0.0",
+      "tags": [
+        "database",
+        "database-design",
+        "mysql",
+        "postgresql",
+        "mongodb",
+        "schema",
+        "data-modelling",
+        "architecture"
+      ],
+      "enabled": true,
       "supportingFiles": [
-        "templates/python-template.md",
-        "templates/api-template.md"
+        "templates/database-design-template.md"
       ]
+    },
+    {
+      "id": "api-design-agent",
+      "name": "API Design Agent",
+      "filename": "api-design-agent.md",
+      "promptPath": "prompts/api-design-agent.md",
+      "tooltip": "Design REST APIs from business requirements",
+      "description": "REST API specifications, endpoint design, request and response schemas, authentication, authorization, validation, error handling, and API documentation.",
+      "category": "API",
+      "version": "2.0.0",
+      "tags": [
+        "api",
+        "api-design",
+        "rest-api",
+        "endpoints",
+        "request-response",
+        "authentication",
+        "authorization",
+        "architecture"
+      ],
+      "enabled": true,
+      "supportingFiles": []
     },
     {
       "id": "android-playstore-agent",
@@ -75,7 +127,7 @@
       "filename": "android-playstore-agent.md",
       "promptPath": "prompts/android-playstore-agent.md",
       "tooltip": "Android builds, signing, testing, and Play Console releases",
-      "description": "Android development, Kotlin, Java, Gradle, React Native, Capacitor, APK/AAB builds, signing, Play Console releases, testing, and publishing.",
+      "description": "Android development using Kotlin and Java, Gradle configuration, React Native, Capacitor, APK and AAB builds, signing, testing, and Play Console publishing.",
       "category": "Mobile",
       "version": "1.0.0",
       "tags": [
@@ -85,6 +137,8 @@
         "gradle",
         "react-native",
         "capacitor",
+        "apk",
+        "aab",
         "play-store"
       ],
       "enabled": true,
